@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { company, fullAddress } from "~/lib/company";
-import { Reveal } from "~/components/Reveal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,16 +20,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const marquee = [
-  "Software sob medida",
-  "WhatsApp Business API",
-  "Automação",
-  "Aplicações Web",
-  "Integrações",
-  "Suporte técnico",
-  "Treinamento",
-];
 
 const services = [
   {
@@ -67,18 +56,11 @@ const steps = [
   ["Suporte", "Monitoramento, manutenção e treinamento da sua equipe."],
 ];
 
-const stats = [
-  ["2019", "Ano de fundação"],
-  ["POA", "Sede em Porto Alegre/RS"],
-  ["LGPD", "Privacidade por padrão"],
-  ["<24h", "Tempo de resposta"],
-];
-
 function Home() {
   const companyRows: [string, React.ReactNode][] = [
     ["Nome comercial", company.tradeName],
     ["Razão social", company.legalName],
-    ["CNPJ", <span className="mono">{company.cnpj} ({company.cnpjType})</span>],
+    ["CNPJ", <>{company.cnpj} ({company.cnpjType})</>],
     ["Situação cadastral", <span className="badge"><i className="dot" /> {company.status}</span>],
     ["Data de abertura", company.openedAt],
     ["Natureza jurídica", company.legalNature],
@@ -93,60 +75,31 @@ function Home() {
 
   return (
     <main>
-      {/* HERO */}
       <section className="hero">
-        <div className="glow" aria-hidden="true" />
         <div className="container">
-          <span className="tag"><i className="dot" /> Software House · Porto Alegre/RS · desde 2019</span>
-          <h1>
-            Código <span className="outline">pequeno.</span>
-            <br />
-            <span className="grad">Impacto enorme.</span>
-          </h1>
+          <span className="tag"><i className="dot" /> Software house · Porto Alegre/RS · desde 2019</span>
+          <h1>Software sob medida, do código ao WhatsApp.</h1>
           <p className="lead">
-            A <strong>Nano Code Labs</strong> projeta, desenvolve e mantém software sob medida — de sistemas web a
-            automações e integrações oficiais com o <strong>WhatsApp Business Platform</strong> da Meta. Engenharia
-            enxuta, entrega rápida e suporte próximo.
+            A <strong>Nano Code Labs</strong> projeta, desenvolve e mantém sistemas web, automações e integrações
+            oficiais com o <strong>WhatsApp Business Platform</strong> da Meta.
           </p>
           <div className="ctas">
-            <Link to="/" hash="contato" className="btn btn-primary">Iniciar um projeto →</Link>
+            <Link to="/" hash="contato" className="btn btn-primary">Fale conosco</Link>
             <Link to="/" hash="servicos" className="btn btn-ghost">Ver serviços</Link>
           </div>
-
-          <Reveal className="terminal" aria-hidden="true">
-            <div className="terminal-bar"><span /><span /><span /><em>~/nanocodelabs — zsh</em></div>
-            <pre>
-              <span className="c"># deploy de uma nova integração</span>{"\n"}
-              <span className="k">$</span> nano deploy --project <span className="s">"atendimento-whatsapp"</span>{"\n"}
-              {"  "}✓ webhook verificado  <span className="c">graph.facebook.com</span>{"\n"}
-              {"  "}✓ templates de mensagem aprovados{"\n"}
-              {"  "}✓ testes passando     <span className="s">128/128</span>{"\n"}
-              {"  "}✓ online em           <span className="s">https://app.cliente.com.br</span>{"\n"}
-              <span className="k">$</span> <span className="s">_</span>
-            </pre>
-          </Reveal>
         </div>
       </section>
 
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          {[...marquee, ...marquee].map((m, i) => <span key={i}>{m}</span>)}
-        </div>
-      </div>
-
-      {/* SERVIÇOS */}
       <section id="servicos">
         <div className="container">
-          <span className="eyebrow">// O que fazemos</span>
-          <Reveal as="h2" className="section-title">Tecnologia que resolve, não que complica.</Reveal>
-          <Reveal as="p" className="section-sub">
-            Atuamos de ponta a ponta: do diagnóstico ao código em produção, com manutenção contínua e capacitação da
-            sua equipe.
-          </Reveal>
-          <Reveal className="cards">
-            {services.map((s, i) => (
+          <span className="eyebrow">Serviços</span>
+          <h2 className="section-title">O que fazemos</h2>
+          <p className="section-sub">
+            Do diagnóstico ao código em produção, com manutenção contínua e capacitação da sua equipe.
+          </p>
+          <div className="cards">
+            {services.map((s) => (
               <article className="card" key={s.title}>
-                <span className="num">0{i + 1}</span>
                 <div className="icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>{s.icon}</svg>
                 </div>
@@ -154,109 +107,79 @@ function Home() {
                 <p>{s.text}</p>
               </article>
             ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* WHATSAPP */}
-      <section id="whatsapp" className="wa">
-        <div className="glow" aria-hidden="true" />
-        <div className="container wa-grid">
+      <section id="whatsapp" className="alt">
+        <div className="container split">
           <div>
-            <span className="eyebrow">// WhatsApp Business Platform</span>
-            <Reveal as="h2" className="section-title">Conversas que viram operação.</Reveal>
-            <Reveal as="p" className="section-sub">
-              Desenvolvemos soluções sobre a API oficial do WhatsApp, seguindo as{" "}
+            <span className="eyebrow">WhatsApp Business Platform</span>
+            <h2 className="section-title">Integrações com a API oficial do WhatsApp</h2>
+            <p className="section-sub">
+              Seguimos as{" "}
               <a href="https://business.whatsapp.com/policy" target="_blank" rel="noopener">
                 Políticas Comerciais do WhatsApp
               </a>{" "}
               e os Termos da Meta. Mensagens são enviadas apenas para quem consentiu em recebê-las.
-            </Reveal>
-            <Reveal as="ul" className="checklist">
-              <li>Confirmações de pedido, agendamentos e lembretes automáticos</li>
-              <li>Atendimento com chatbot e transbordo para humanos</li>
-              <li>Gestão de templates de mensagem e opt-in / opt-out</li>
-              <li>Webhooks, CRM e integração com sistemas existentes</li>
-              <li>Tratamento de dados em conformidade com a LGPD</li>
-            </Reveal>
+            </p>
           </div>
-          <Reveal className="phone" aria-hidden="true">
-            <div className="phone-head">
-              <div className="avatar">N</div>
-              <div><b>Nano Code Labs</b><small>● conta comercial</small></div>
-            </div>
-            <div className="msgs">
-              <div className="msg in">Oi! Quero acompanhar meu pedido 📦<small>14:02</small></div>
-              <div className="msg out">Olá! Seu pedido #4821 saiu para entrega e chega hoje até as 18h. 🚚<small>14:02 ✓✓</small></div>
-              <div className="msg in">Perfeito, obrigado!<small>14:03</small></div>
-              <div className="msg out">Disponha! Responda <b>SAIR</b> a qualquer momento para não receber mais avisos.<small>14:03 ✓✓</small></div>
-            </div>
-          </Reveal>
+          <ul className="checklist">
+            <li>Confirmações de pedido, agendamentos e lembretes automáticos</li>
+            <li>Atendimento com chatbot e transbordo para humanos</li>
+            <li>Gestão de templates de mensagem e opt-in / opt-out</li>
+            <li>Webhooks, CRM e integração com sistemas existentes</li>
+            <li>Tratamento de dados em conformidade com a LGPD</li>
+          </ul>
         </div>
       </section>
 
-      {/* PROCESSO */}
       <section id="processo">
         <div className="container">
-          <span className="eyebrow">// Como trabalhamos</span>
-          <Reveal as="h2" className="section-title">Do briefing ao deploy, sem atrito.</Reveal>
-          <Reveal className="steps">
+          <span className="eyebrow">Processo</span>
+          <h2 className="section-title">Como trabalhamos</h2>
+          <div className="steps">
             {steps.map(([t, d]) => (
               <div className="step" key={t}><h4>{t}</h4><p>{d}</p></div>
             ))}
-          </Reveal>
-          <Reveal className="stats">
-            {stats.map(([n, l]) => (
-              <div className="stat" key={n}><b>{n}</b><span>{l}</span></div>
-            ))}
-          </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* EMPRESA */}
-      <section id="empresa" className="wa">
-        <div className="container company">
+      <section id="empresa" className="alt">
+        <div className="container split">
           <div>
-            <span className="eyebrow">// Dados da empresa</span>
-            <Reveal as="h2" className="section-title">Transparência começa aqui.</Reveal>
-            <Reveal as="p" className="section-sub">
+            <span className="eyebrow">Empresa</span>
+            <h2 className="section-title">Dados da empresa</h2>
+            <p className="section-sub">
               Nano Code Labs é o nome comercial da empresa abaixo, regularmente inscrita no Cadastro Nacional da
               Pessoa Jurídica (CNPJ) da Receita Federal do Brasil.
-            </Reveal>
+            </p>
           </div>
-          <Reveal as="dl" className="data-table">
+          <dl className="data-table">
             {companyRows.map(([k, v]) => (
               <div className="data-row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
             ))}
-          </Reveal>
+          </dl>
         </div>
       </section>
 
-      {/* CONTATO */}
       <section id="contato">
         <div className="container">
-          <Reveal className="contact-box">
-            <span className="eyebrow">// Contato</span>
-            <h2 style={{ marginTop: 16 }}>Vamos construir algo <span className="accent">juntos?</span></h2>
-            <div className="contact-grid">
-              <div className="contact-item"><small>E-mail</small><a href={`mailto:${company.email}`}>{company.email}</a></div>
-              <div className="contact-item"><small>Telefone</small><a href={company.phoneHref}>{company.phone}</a></div>
-              <div className="contact-item">
-                <small>Endereço</small>
-                <p>
-                  {company.address.street}<br />
-                  {company.address.district} — {company.address.city}/{company.address.state}<br />
-                  CEP {company.address.zip}
-                </p>
-              </div>
+          <span className="eyebrow">Contato</span>
+          <h2 className="section-title">Vamos conversar sobre o seu projeto</h2>
+          <div className="contact-grid">
+            <div className="contact-item"><small>E-mail</small><a href={`mailto:${company.email}`}>{company.email}</a></div>
+            <div className="contact-item"><small>Telefone</small><a href={company.phoneHref}>{company.phone}</a></div>
+            <div className="contact-item">
+              <small>Endereço</small>
+              <p>
+                {company.address.street}<br />
+                {company.address.district} — {company.address.city}/{company.address.state}<br />
+                CEP {company.address.zip}
+              </p>
             </div>
-            <div className="ctas">
-              <a className="btn btn-primary" href={`mailto:${company.email}?subject=${encodeURIComponent("Projeto - Nano Code Labs")}`}>
-                Enviar e-mail →
-              </a>
-              <a className="btn btn-ghost" href={company.phoneHref}>Ligar agora</a>
-            </div>
-          </Reveal>
+          </div>
         </div>
       </section>
     </main>

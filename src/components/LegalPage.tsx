@@ -5,7 +5,7 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
   return (
     <main className="legal">
       <div className="container">
-        <span className="eyebrow">// Legal</span>
+        <span className="eyebrow">Legal</span>
         <h1>{title}</h1>
         <p className="updated">Última atualização: {LAST_UPDATED}</p>
         {children}
